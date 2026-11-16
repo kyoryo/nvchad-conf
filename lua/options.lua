@@ -6,12 +6,17 @@ local colors = require("base46").get_theme_tb "base_30"
 -- o.cursorlineopt = "both" -- to enable cursorline!
 
 -- Windows only
-if vim.fn.has("win32") == 1 then
-    vim.opt.shell = "nu"
-    vim.opt.shellcmdflag = "-c"
-    vim.opt.shellquote = ""
-    vim.opt.shellxquote = ""
+if vim.fn.has "win32" == 1 then
+  vim.opt.shell = "nu"
+  vim.opt.shellcmdflag = "-c"
+  vim.opt.shellquote = ""
+  vim.opt.shellxquote = ""
 end
+
+vim.opt.swapfile = false -- disable swap files (kills the E325 "swap file exists" prompt)
+vim.opt.backup = false -- no ~ backup files
+vim.opt.writebackup = false -- avoid "File exists (add ! to override)" E13 on write
+vim.opt.shortmess:append "A" -- optional: silence swap-file "ATTENTION" messages
 
 vim.opt.relativenumber = true -- set default relative number
 vim.opt.number = true -- set default absolute number
