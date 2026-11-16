@@ -6,6 +6,20 @@ vim.g.maplocalleader = "\\" -- Enter \ as local leader key
 
 vim.g.nvim_tree_respect_buf_cwd = 0
 
+-- load local env vars from .env (gitignored)
+do
+  local env_file = vim.fn.stdpath "config" .. "/.env"
+  if vim.loop.fs_stat(env_file) then
+    for _, line in ipairs(vim.fn.readfile(env_file)) do
+      local key, value = line:match "^%s*([%w_]+)%s*=%s*(.-)%s*$"
+      if key and value ~= "" and not vim.env[key] then
+        value = value:gsub('^"(.*)"$', "%1"):gsub("^'(.*)'$", "%1")
+        vim.env[key] = value
+      end
+    end
+  end
+end
+
 -- No MSVC on this machine: build treesitter parsers with `zig cc` (see scripts/zigcc.ps1).
 -- Scoped to nvim's environment so other toolchains (cargo, go) are unaffected.
 if vim.fn.has "win32" == 1 and vim.env.CC == nil and vim.fn.executable "cl" == 0 and vim.fn.executable "zig" == 1 then

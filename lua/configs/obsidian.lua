@@ -1,8 +1,18 @@
+local vault = vim.env.OBSIDIAN_VAULT_PATH or "~/Dropbox/ObsidianVault/kyoryo"
+
 local opts = {
   workspaces = {
     {
-      name = "werk mac",
-      path = "/Users/fm/Dropbox/ObsidianVault/kyoryo",
+      name = "personal",
+      path = vim.fs.joinpath(vault, "kyoryo"),
+    },
+    {
+      name = "work",
+      path = vim.fs.joinpath(vault, "work"),
+    },
+    {
+      name = "ZenNote",
+      path = vim.fs.joinpath(vault, "ZenNote"),
     },
   },
 
