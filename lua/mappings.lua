@@ -11,6 +11,7 @@ if require("nvconfig").ui.tabufline.enabled then
   nomap("n", "<tab>")
   nomap("n", "<leader>x")
 end
+
 nomap("n", "<C-n>")
 nomap("n", "<leader>rn")
 nomap("n", "<leader>n")
@@ -134,6 +135,12 @@ map("n", "<C-Left>", "<C-w>h", { desc = "Pane move left" })
 map("n", "<C-Right>", "<C-w>l", { desc = "Pane move right" })
 map("n", "<C-Up>", "<C-w>k", { desc = "Pane move up" })
 map("n", "<C-Down>", "<C-w>j", { desc = "Pane move down" })
+
+-- clear multicursors, see :h mcursor-clear
+-- the default <C-l> for this is taken by nvchad's "switch window right"
+map("n", "<C-q>", function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace "nvim.multicursor", 0, -1)
+end, { desc = "Clear multicursors" })
 
 -- enable this if tabuffline is disabled
 map("n", "<leader>x", "<cmd>bp | bd #<CR>", { desc = "Buffer close" })
